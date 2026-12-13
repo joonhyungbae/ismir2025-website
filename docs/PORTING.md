@@ -32,9 +32,9 @@ grep -rlE '2025|Daejeon|KAIST|Korea' src --include='*.vue' --include='*.js'
 
 ### Pages and navigation
 
-- [ ] Remove pages you do not need from `src/router/index.js`, `src/views/`, `src/components/section/`, the menu arrays in `AppbarPage.vue`, and `titleList` in `SectionMenuCover.vue` (see [Content guide](CONTENT-GUIDE.md#add-a-page))
+- [ ] Remove pages you do not need from `src/router/index.js`, `src/views/`, `src/components/section/`, the groups and items in `src/data/menu.js`, and `titleList` in `SectionMenuCover.vue` (see [Content guide](CONTENT-GUIDE.md#add-a-page))
 - [ ] Rename satellite events (`/satellite-*` routes and their pages)
-- [ ] Set the menu to its first phase: calls first, and hide what has no content yet (see [Timeline](TIMELINE.md))
+- [ ] Set the milestones and the windows in `src/data/menu.js`: calls first, and start each group's window when its pages are ready (see [Content guide](CONTENT-GUIDE.md#change-the-menu) and [Timeline](TIMELINE.md))
 
 ### Content
 
@@ -58,15 +58,15 @@ grep -rlE '2025|Daejeon|KAIST|Korea' src --include='*.vue' --include='*.js'
 - [ ] `npm run lint -- --no-fix` and `npm run build` pass (without `--no-fix`, lint rewrites files)
 - [ ] Search `src` for links to any route you renamed; links are literal strings
 - [ ] Open every menu item at desktop width and in the mobile drawer
-- [ ] Check the menu at 1,280, 1,366, and 1,440 pixels wide for line wrapping
+- [ ] Run `npm run check:menu` after the build (1,366 and 1,440 pixels on every day the menu changes), and check 1,280 pixels by hand
 - [ ] Search the code for the previous year's dates and names one last time
 
 ## A better structure for the next site
 
 If you have time before the first deadline, the most valuable change is to move content that changes by phase into data:
 
-- one list of pages, each with its path, title, menu group, cover image, and the phase in which it matters, from which the router, the menu, and the page banners are generated;
+- one list of pages, each with its path, title, menu group, cover image, and the phase in which it matters, from which the router, the menu, and the page banners are generated (the menu already works this way, from `src/data/menu.js`; the router and the banners do not yet);
 - one file of dates, read by the home page and the call pages;
 - the program and venues in a JSON file instead of a component.
 
-With that, moving to the next phase is one edit instead of several, and the menu can reorder itself by date.
+With that, moving to the next phase is one edit instead of several.

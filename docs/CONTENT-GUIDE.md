@@ -10,7 +10,7 @@ A new page is usually registered in five places. Missing one is the most common 
 2. **View** — create `src/views/MyPage.vue` with `SectionMenuCover` and your section (see [Architecture](ARCHITECTURE.md#how-a-page-is-put-together)).
 3. **Route** — in `src/router/index.js`, import the view and add `{ path: '/my-page', name: 'my-page', component: MyPage }`. Keep the path prefix of its menu group (`/call-for-*`, `/program-*`, `/attend-*`, `/about-*`, `/satellite-*`, `/diversity-*`); the author-information and sponsor pages, and `/program` itself, are the exceptions.
 4. **Banner** — in `src/components/section/SectionMenuCover.vue`, add an entry to `titleList` with the path (without the leading slash), title, and parent menu name. Without it the page has no title or breadcrumb. The `src` field is unused; all banners show the image imported at the top of that file.
-5. **Menu** — in `src/components/AppbarPage.vue`, add the label to the right `*SubItems` array and a `case` for it in the matching `handleSubItemClick*` function. The `case` label must use the route's `name`, which is not always the path (for example `/attend-visa-entry-guide` has the name `attend-visa-guide`). The mobile drawer reuses the same arrays, so the item appears there too. Only a new top-level group needs to be added to the drawer separately. A page can also exist without a menu item, as `/attend-transportation` does.
+5. **Menu** — in `src/data/menu.js`, add `{ label: "My Page", to: "my-page" }` to the `items` of the right group. `to` is the route's `name`, which is not always the path (for example `/attend-visa-entry-guide` has the name `attend-visa-guide`); use `href` instead for an external address. The desktop menu and the mobile drawer are both built from this list. A page can also exist without a menu item, as `/attend-transportation` does.
 
 If you rename a route, search `src` for the old path. Links are written as literal strings, and the router has no catch-all route, so a stale link shows an empty page.
 
@@ -18,12 +18,30 @@ Then run `npm run serve`, open the page from the menu on a wide window and from 
 
 ## Change the menu
 
-The order of top-level items is the order of the buttons in the template of `AppbarPage.vue`. Move a whole `<v-menu>` block to move an item.
+The top-level menu is one dated list in `src/data/menu.js`. Each group has one or more windows, and each window has a start, an end, and a rank:
+
+```js
+{
+  key: "calls",
+  lines: ["Calls"],                       // the label; two entries give a two-line button
+  windows: [
+    { start: "launch", end: "2025-06-05", rank: 1 },
+    { start: "notification", end: "conferenceEnd", rank: 4 },
+  ],
+  items: [{ label: "Call For Papers", to: "call-for-papers" }, ...],
+}
+```
+
+On any day the top-level menu shows Home, then the groups whose window covers that day, sorted by rank (rank 1 first; equal ranks keep the order of the list), then About. Groups outside their windows are listed under About, under "Earlier pages", so their pages stay reachable. Dates are inclusive and read in Korea Standard Time; change `TIME_ZONE` in `src/services/menu.js` for another host. A window without an end stays open.
+
+Windows can name a milestone (`launch`, `notification`, `virtualPlatform`, `conferenceEnd`) instead of a date. The milestones are defined once at the top of `menu.js`, so when a deadline moves, one edit moves every window that depends on it.
+
+To see the menu of another day, add `?menuDate=YYYY-MM-DD` to any address, for example `http://localhost:8080/?menuDate=2025-06-20`.
 
 At each phase of the conference, put first what visitors need next (see [Timeline](TIMELINE.md)). Two rules worked well for ISMIR 2025:
 
-- **Do not show empty items.** A menu for content that does not exist yet can stay in the code, commented out, until the pages behind it are ready.
-- **Demote rather than delete,** but watch the width. On a 1,366-pixel laptop screen the ISMIR 2025 menu wrapped onto a second line once it had nine top-level items. Move items that have served their phase into a dropdown or under About.
+- **Do not show empty items.** Start a group's window when the pages behind it are ready.
+- **Demote rather than delete,** but watch the width. On a 1,366-pixel laptop screen the ISMIR 2025 menu wrapped onto a second line once it had nine top-level items. After `npm run build`, `npm run check:menu` opens the built site at 1,366 and 1,440 pixels on every day the menu changes and reports any day on which it wraps (it needs the `playwright` package and Google Chrome).
 
 ## Update dates
 

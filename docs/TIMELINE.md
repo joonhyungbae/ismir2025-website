@@ -33,7 +33,9 @@ Top-level desktop menu, left to right, after Home:
 
 Menus for the program and for attending existed in the code from November 2024 but were kept hidden (commented out) until there was content behind them. The attendance menu appeared on June 3, just before notifications, and absorbed registration. The program menu appeared on June 7 and moved to first place on June 12.
 
-The menu never changed again after September 18. A year later it still opens with the program and the virtual platform, where the recorded talks live, followed by the items of the earlier phases.
+The menu did not change again after September 18 until December 2026. Until then it opened with the program and the virtual platform, where the recorded talks live, followed by the items of the earlier phases.
+
+In December 2026 the menu was moved into a dated list (`src/data/menu.js`), with windows taken from the table above. Since then the menu after the conference is Home, Program, Virtual Platform, and About, and the groups of the earlier phases are listed under About. Run on those windows, `npm run check:menu` reports the menu wrapping at 1,366 pixels from the acceptance notifications and at 1,440 pixels in the conference week, as the archived builds did.
 
 ## How much time it took
 

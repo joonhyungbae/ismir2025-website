@@ -32,11 +32,15 @@ src/
     FooterPage.vue        Footer with policy links
     section/              Page content, one or more sections per page
     base/                 Small shared building blocks (headings, dividers, sponsor card)
+  data/menu.js            Top-level menu as one dated list (groups, windows, ranks, milestones)
   data/sponsors.js        Sponsor list
+  services/menu.js        Builds the menu for a given day from data/menu.js
   services/icsService.js  Calendar export (.ics, Google, Outlook, Apple)
   plugins/vuetify.js      Vuetify setup (icon set)
   styles/variables.scss   Vuetify Sass settings (fonts, typography)
   assets/                 Images; sponsor logos in logo/, host and supporter logos in sponserLogos/ (the folder name is misspelled in the code)
+scripts/
+  check-menu-width.mjs    npm run check:menu: reports days on which the menu wraps at 1,366 or 1,440 px
 ```
 
 ## How a page is put together
