@@ -37,7 +37,7 @@ The source code is released under the [MIT License](LICENSE). Photographs, logos
 
 If you reuse this code, please cite it. Plain text:
 
-> Bae, J. (2025). *ISMIR 2025 Conference Website* (Version 1.1.0) [Computer software]. https://github.com/joonhyungbae/ismir2025-website
+> Bae, J. (2025). *ISMIR 2025 Conference Website* (Version 1.1.1) [Computer software]. https://github.com/joonhyungbae/ismir2025-website
 
 BibTeX:
 
@@ -45,7 +45,7 @@ BibTeX:
 @software{bae2025ismirwebsite,
   author  = {Bae, Joonhyung},
   title   = {{ISMIR} 2025 Conference Website},
-  version = {1.1.0},
+  version = {1.1.1},
   year    = {2025},
   url     = {https://github.com/joonhyungbae/ismir2025-website},
   note    = {MIT License. Site: https://ismir2025.ismir.net}
