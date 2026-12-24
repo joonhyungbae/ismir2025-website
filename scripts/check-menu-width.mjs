@@ -1,7 +1,7 @@
 // Check that the top-level menu fits on one line on every day it changes.
 //
 // Serves dist/ locally, opens the home page at 1,366 and 1,440 px for each day
-// on which a menu window starts or ends (src/data/menu.js), and counts the rows
+// on which the menu changes (src/data/menu.js), and counts the rows
 // the menu buttons occupy. Prints one line per day and width and exits with
 // code 1 if any menu wraps, so a request for a new top-level entry shows what
 // it would push onto a second line before it is published.
@@ -31,14 +31,18 @@ async function loadMenu() {
 
 function changeDays({ MENU, MILESTONES }) {
   const resolve = (v) => (v ? MILESTONES[v] || v : null);
+  const covers = (w, day) =>
+    (!w.start || resolve(w.start) <= day) && (!w.end || day <= resolve(w.end));
   const days = new Set();
   for (const group of MENU) {
     for (const w of group.windows || []) {
       if (w.start) days.add(resolve(w.start));
       if (w.end) {
+        // The day after a window ends, unless another window of the group covers it.
         const next = new Date(`${resolve(w.end)}T00:00:00Z`);
         next.setUTCDate(next.getUTCDate() + 1);
-        days.add(next.toISOString().slice(0, 10));
+        const day = next.toISOString().slice(0, 10);
+        if (!group.windows.some((other) => other !== w && covers(other, day))) days.add(day);
       }
     }
   }

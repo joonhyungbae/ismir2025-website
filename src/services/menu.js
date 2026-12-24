@@ -21,14 +21,21 @@ function resolve(value) {
   throw new Error(`Unknown milestone in menu window: ${value}`);
 }
 
-// The window of a group that covers the day, or null.
+function covers(w, day) {
+  const start = resolve(w.start);
+  const end = resolve(w.end);
+  return (!start || start <= day) && (!end || day <= end);
+}
+
+// The window of a group that covers the day, or null. When two windows cover
+// the day, the one that started later applies.
 function activeWindow(group, day) {
+  let active = null;
   for (const w of group.windows || []) {
-    const start = resolve(w.start);
-    const end = resolve(w.end);
-    if ((!start || start <= day) && (!end || day <= end)) return w;
+    if (!covers(w, day)) continue;
+    if (!active || (resolve(w.start) || "") > (resolve(active.start) || "")) active = w;
   }
-  return null;
+  return active;
 }
 
 // Returns { top, archived }: the groups in the top-level menu, sorted by rank
@@ -45,7 +52,9 @@ export function menuFor(day = menuDay()) {
   return { top: top.map((t) => t.group), archived, about: ABOUT };
 }
 
-// Every day on which the menu changes, for checking each phase.
+// Every day on which the menu changes, for checking each phase: the day a
+// window starts, and the day after one ends unless another window of the same
+// group covers that day.
 export function menuChangeDays() {
   const days = new Set();
   for (const group of MENU) {
@@ -56,7 +65,8 @@ export function menuChangeDays() {
       if (end) {
         const next = new Date(`${end}T00:00:00Z`);
         next.setUTCDate(next.getUTCDate() + 1);
-        days.add(next.toISOString().slice(0, 10));
+        const day = next.toISOString().slice(0, 10);
+        if (!group.windows.some((other) => other !== w && covers(other, day))) days.add(day);
       }
     }
   }

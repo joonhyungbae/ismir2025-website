@@ -5,8 +5,8 @@ authors:
   - family-names: Bae
     given-names: Joonhyung
     affiliation: "KAIST"
-version: "1.1.1"
-date-released: "2026-12-13"
+version: "1.1.2"
+date-released: "2026-12-24"
 license: MIT
 repository-code: "https://github.com/joonhyungbae/ismir2025-website"
 url: "https://ismir2025.ismir.net"

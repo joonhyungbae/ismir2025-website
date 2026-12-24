@@ -6,17 +6,28 @@
 // On other days the group is listed under About, so its pages stay reachable.
 // Window dates are milestone names from MILESTONES or ISO dates (YYYY-MM-DD),
 // both inclusive and read in Korea Standard Time; a missing end means open-ended.
+// When two windows of a group cover the same day, the one that started later
+// applies, so a window can end on the milestone at which the next one starts.
 // If a milestone moves (a deadline is extended, for example), change it here once.
 //
 // Items link either to a route name ("to") or to an external address ("href").
 // A group with "href" and no items is a single link.
 
+function dayAfter(day) {
+  const next = new Date(`${day}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return next.toISOString().slice(0, 10);
+}
+
+// Last day, including the satellite events after the main conference.
+const CONFERENCE_END = "2025-09-26";
+
 export const MILESTONES = {
   launch: "2024-11-01", // first public calls
   notification: "2025-06-06", // paper acceptance notifications
   virtualPlatform: "2025-09-18", // virtual platform opens, three days before the conference
-  conferenceEnd: "2025-09-26", // last day, including the satellite events after the main conference
-  afterConference: "2025-09-27", // first day after the conference
+  conferenceEnd: CONFERENCE_END,
+  afterConference: dayAfter(CONFERENCE_END), // first day after the conference
 };
 
 export const MENU = [
@@ -57,7 +68,7 @@ export const MENU = [
     key: "calls",
     lines: ["Calls"],
     windows: [
-      { start: "launch", end: "2025-06-05", rank: 1 },
+      { start: "launch", end: "notification", rank: 1 },
       { start: "notification", end: "conferenceEnd", rank: 4 },
     ],
     items: [

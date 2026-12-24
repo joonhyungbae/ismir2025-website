@@ -25,14 +25,14 @@ The top-level menu is one dated list in `src/data/menu.js`. Each group has one o
   key: "calls",
   lines: ["Calls"],                       // the label; two entries give a two-line button
   windows: [
-    { start: "launch", end: "2025-06-05", rank: 1 },
+    { start: "launch", end: "notification", rank: 1 },
     { start: "notification", end: "conferenceEnd", rank: 4 },
   ],
   items: [{ label: "Call For Papers", to: "call-for-papers" }, ...],
 }
 ```
 
-On any day the top-level menu shows Home, then the groups whose window covers that day, sorted by rank (rank 1 first; equal ranks keep the order of the list), then About. Groups outside their windows are listed under About, under "Earlier pages", so their pages stay reachable. Dates are inclusive and read in Korea Standard Time; change `TIME_ZONE` in `src/services/menu.js` for another host. A window without an end stays open.
+On any day the top-level menu shows Home, then the groups whose window covers that day, sorted by rank (rank 1 first; equal ranks keep the order of the list), then About. Groups outside their windows are listed under About, under "Earlier pages", so their pages stay reachable. Dates are inclusive and read in Korea Standard Time; change `TIME_ZONE` in `src/services/menu.js` for another host. A window without an end stays open. When two windows of a group cover the same day, the one that started later applies, so the first window above can end on the milestone at which the second starts.
 
 Windows can name a milestone (`launch`, `notification`, `virtualPlatform`, `conferenceEnd`) instead of a date. The milestones are defined once at the top of `menu.js`, so when a deadline moves, one edit moves every window that depends on it.
 
