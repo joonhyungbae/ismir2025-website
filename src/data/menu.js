@@ -3,7 +3,8 @@
 // Each group is a top-level menu entry. It is shown in the top-level menu on
 // the days covered by one of its windows, ordered by the window's rank
 // (rank 1 comes first after Home; equal ranks keep the order of this list).
-// On other days the group is listed under About, so its pages stay reachable.
+// After its windows it is listed under About, so its pages stay reachable;
+// before its first window starts it is left out of the menu.
 // Window dates are milestone names from MILESTONES or ISO dates (YYYY-MM-DD),
 // both inclusive and read in Korea Standard Time; a missing end means open-ended.
 // When two windows of a group cover the same day, the one that started later

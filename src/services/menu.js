@@ -27,6 +27,13 @@ function covers(w, day) {
   return (!start || start <= day) && (!end || day <= end);
 }
 
+function hasStarted(group, day) {
+  return (group.windows || []).some((w) => {
+    const start = resolve(w.start);
+    return !start || start <= day;
+  });
+}
+
 // The window of a group that covers the day, or null. When two windows cover
 // the day, the one that started later applies.
 function activeWindow(group, day) {
@@ -40,13 +47,16 @@ function activeWindow(group, day) {
 
 // Returns { top, archived }: the groups in the top-level menu, sorted by rank
 // with ties kept in list order, and the groups that are listed under About.
+// A group is listed under About once one of its windows has started and none
+// covers the day. A group whose first window has not started is left out, so
+// the menu never links to pages that do not exist yet.
 export function menuFor(day = menuDay()) {
   const top = [];
   const archived = [];
   MENU.forEach((group, index) => {
     const w = activeWindow(group, day);
     if (w) top.push({ group, rank: w.rank, index });
-    else archived.push(group);
+    else if (hasStarted(group, day)) archived.push(group);
   });
   top.sort((a, b) => a.rank - b.rank || a.index - b.index);
   return { top: top.map((t) => t.group), archived, about: ABOUT };
