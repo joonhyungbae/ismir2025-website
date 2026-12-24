@@ -28,6 +28,7 @@ No API keys or environment variables are needed.
 | [Porting guide](docs/PORTING.md) | adapt the site for another conference or year |
 | [Deployment](docs/DEPLOYMENT.md) | build, publish to GitHub Pages, and connect an `ismir.net` subdomain |
 | [Timeline](docs/TIMELINE.md) | see which pages and menu items ISMIR 2025 needed at each phase of the year, and plan your own |
+| [Menu survey](docs/MENU-SURVEY.md) | see how the menus of 23 SIGCHI conference websites were read two years after their events, site by site |
 
 ## License
 
@@ -37,7 +38,7 @@ The source code is released under the [MIT License](LICENSE). Photographs, logos
 
 If you reuse this code, please cite it. Plain text:
 
-> Bae, J. (2025). *ISMIR 2025 Conference Website* (Version 1.1.3) [Computer software]. https://github.com/joonhyungbae/ismir2025-website
+> Bae, J. (2025). *ISMIR 2025 Conference Website* (Version 1.1.4) [Computer software]. https://github.com/joonhyungbae/ismir2025-website
 
 BibTeX:
 
@@ -45,7 +46,7 @@ BibTeX:
 @software{bae2025ismirwebsite,
   author  = {Bae, Joonhyung},
   title   = {{ISMIR} 2025 Conference Website},
-  version = {1.1.3},
+  version = {1.1.4},
   year    = {2025},
   url     = {https://github.com/joonhyungbae/ismir2025-website},
   note    = {MIT License. Site: https://ismir2025.ismir.net}
